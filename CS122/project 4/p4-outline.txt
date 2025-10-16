@@ -1,0 +1,40 @@
+# CS 122 Fall 2023 Project 4 Outline
+# Author: Madeline Luu
+# Partner: 
+# Description: Outline the logical steps to find Month, day, year given prompted inputs.
+
+
+# Steps might include prompt for year, prompt for day of year, validate year, calculate month, print month, day, year, etc.
+
+"""
+1. Import is_leap_year function from Lab 4.
+
+2. Add fruitful valid_year(year) function that executes year validity checks and prints error if invalid. Have function 
+    return True or False if year is valid or invalid.
+
+3. Add fruitful valid_day_of_year(year, day_of_year) function for day validity checks, calling is_leap_year function to 
+    verify validity. Print error and return True/False. 
+
+4. Add fruitful functions input_year() and input_day_of_year(year) that prompt for user input. If year or day is invalid, return 0. 
+    If valid, return inputted number. Call valid_year() and valid_day_of_year() functions to verify.
+
+5. Add void start() function that encapsulates steps 2-4. When the start() function is called, it will prompt for user input, then 
+    check for validity of inputs.
+
+6. Add fruitful get_days_in_year(year) that returns 0 if invalid or the # of days in inputted year if valid. 
+
+7. Add fruitful valid_month(month) function that tests, 0 < month <= 12. Return True or False, with error output of "Month must be > 0" 
+    and "Month must be <= 12"
+
+8. Add fruitful translate_month(month) function that returns full name of the month for its given numerical value. (ex. 1 --> 'January'). 
+    Return an empty string if month is invalid.
+
+9. Add fruitful get_days_in_month(year, month) function that returns the # of days in the given month of the inputted year. Return 0 
+    if invalid.
+
+10. Add valid_day(year, month, day) that returns False if the year, month or day are invalid, or True
+
+11. Add fruitful get_date_string(year, month, day) that returns formatted string output (ex. December 1, 2018). If any inputs are 
+    invalid, return an empty string.
+  
+"""

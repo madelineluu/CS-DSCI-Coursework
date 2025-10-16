@@ -1,0 +1,20 @@
+iaddq V, rB     # add v to rB
+
+    Fetch    icode:ifun  <--  M1[Pc]     # read instruction byte
+
+             rA:rB   <--   M1[PC + 1]    # read register byte
+             valC   <--    M8[PC + 2]    # read displacement address & constant
+             valP    <--   PC + 10       # compute next PC
+
+    Decode  valB   <--     R[rB]         # reads rB value to store valB
+
+    Execute R[rB]    <--   valE          # Execute addition
+            valE   <--     valB + valC   
+            set CC                       # Set condition code
+
+    Memory                               # Nothing for Memory
+
+    Write Back R[rB]  <--  valE          # write back value/result
+
+    PC      update PC  <-- valP          # update program counter
+

@@ -1,0 +1,73 @@
+(5) Replace the commented-out C code (for the sum function) with a similar comment containing the C code for the max function above.
+(5) See the comment "# start in %rdi, count in %rsi" - select registers that will hold the result and n C variables and add this information to the comment,  
+(30) Replace the Y86-64 sum function with your Y86-64 implementation of the max function.
+(15) Comment your Y86-64 implementation of the max function in terms of start, count, result, and n.
+(5) Modify your main procedure to call max instead of the (now-deleted) sum function.
+
+
+# Simulator: https://boginw.github.io/js-y86-64/
+
+# Execution begins at address 0
+.pos 0
+irmovq stack, %rsp      # Set up stack pointer
+call main               # Execute main program
+halt                    # Terminate program
+
+# Array of 4 elements
+.align 8
+array:  .quad 0x000000000002
+        .quad 0x000000000001
+        .quad 0x000000000004
+        .quad 0x000000000003
+
+main: irmovq array, %rdi    # Load array address into start pointer (%rdi)
+irmovq $4, %rsi             # Load array size into count (%rsi)
+call max                    # max(array, 4)
+ret
+
+C code:
+    long max(long *start, long count) {
+        if (count == 0) {
+            return -1;
+        }
+        
+        long result = *start;
+        ++start;
+        for (long i = count - 1; i != 0; --i) {
+            long n = *start;
+            if (n > result) {
+                result = n;
+            }
+            ++start;
+        }
+        return result;
+    }
+
+# start in %rdi, count in %rsi, result in %rax, n in %rcx
+
+max:
+    andq %rsi, %rsi         # Check if count == 0
+    irmovq $-1, %rax        # Set default value return = -1
+    je return               # If count = 0, return -1
+    mrmovq (%rdi), %rax     # result = *start 
+    iaddq $8, %rdi          # ++start
+    isubq $1, %rsi          # --count
+
+loop:
+    andq %rsi, %rsi         # Check if count == 0
+    je return               # If count == 0, return result
+    mrmovq (%rdi), %rcx     # n = *start
+    cmpq %rax, %rcx         # Compare n with result
+    cmovgq %rcx, %rax       # If n > result, update result
+    iaddq $8, %rdi          # ++start
+    isubq $1, %rsi          # --count
+    jmp loop                # Repeat loop
+
+return:
+    ret                     # Return result
+
+
+# Stack starts here and grows to lower addresses
+.pos 0x200
+stack:
+
